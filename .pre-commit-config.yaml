@@ -47,4 +47,13 @@ repos:
     # `gitleaks-docker` is not used because its image reference carries no tag.
     -   id: gitleaks
         # The default entry scans staged changes only, so it scans nothing in CI.
-        entry: gitleaks dir --redact --verbose .
+        # `gitleaks dir` does not read .gitignore, so scan a copy of the git index.
+        # dash skips the EXIT trap on a signal, so the INT/TERM/HUP trap calls exit.
+        # The subshell keeps the parent shell out of "$d" when the EXIT trap runs.
+        # So the trap resolves a relative "$d", and Windows can delete "$d".
+        # The trailing `gitleaks` is `$0`, so hook `args` reach gitleaks via "$@".
+        entry: >-
+          sh -c 'd=$(mktemp -d)
+          && trap "rm -rf \"\$d\"" EXIT && trap "exit 130" INT TERM HUP
+          && git checkout-index -a --prefix="$d/"
+          && (cd "$d" && gitleaks dir --redact --verbose "$@" .)' gitleaks
