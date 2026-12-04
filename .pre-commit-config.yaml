@@ -9,6 +9,8 @@ repos:
     -   id: check-yaml
     -   id: check-json
     -   id: check-merge-conflict
+        # Without this arg the hook passes outside a merge, so CI never fails.
+        args: [--assume-in-merge]
     -   id: check-added-large-files
 
 -   repo: https://github.com/renovatebot/pre-commit-hooks
