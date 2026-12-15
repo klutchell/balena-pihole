@@ -36,8 +36,8 @@ services:
     cap_add:
       - SYS_TTY_CONFIG
     devices:
-      - /dev/tty0
-      - /dev/tty1
+      - /dev/tty0:/dev/tty0
+      - /dev/tty1:/dev/tty1
     tmpfs:
       - /tmp
       - /run
