@@ -25,7 +25,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: balena-io/deploy-to-balena-action@81d4748627c3a743f5a704b07e063be98ca68083 # v2.3.5
+      - uses: balena-io/deploy-to-balena-action@c76e5130ed58f5e27fa8e2ea7edda3c2b62592dd # v2.3.6
         with:
           balena_token: ${{ secrets.BALENA_API_KEY }}
           fleet: ${{ matrix.fleet }}
